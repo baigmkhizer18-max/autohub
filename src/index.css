@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/manrope/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@theme {
+  --font-heading: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-primary-bg: #E6E0D5;
+  --color-secondary-bg: #FFFFFF;
+  --color-beige: #E6E0D5;
+  --color-beige-soft: #EFECE5;
+  --color-charcoal: #202020;
+  --color-dark-text: #202020;
+  --color-secondary-text: #5E5950;
+  --color-accent: #202020;
+  --color-accent-hover: #383632;
+  --color-border-warm: #D5CEC0;
+  --color-footer-bg: #202020;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #E6E0D5;
+    color: #202020;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #E6E0D5;
+    color: #202020;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-heading);
+    color: #202020;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #202020;
+  }
+
+  input[type="range"] {
+    accent-color: #202020;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E6E0D5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8B0A2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #202020;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shiny-sweep {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.animate-gradient-text {
+  background-size: 300% 300%;
+  animation: gradient-shift var(--gradient-duration, 8s) ease infinite;
+}
+
+.animate-shiny-text {
+  background-size: 200% auto;
+  animation: shiny-sweep var(--shiny-duration, 5s) linear infinite;
+}
+
+.animate-infinite-scroll {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 28s) linear infinite;
+}
+
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}
+
+.animate-heart-pop {
+  animation: heart-pop 0.35s ease-out;
+}
+
+.card-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #D5CEC0;
+  border-radius: 1rem;
+  box-shadow: 0 2px 12px rgba(32, 32, 32, 0.05);
+}
+
+.input-warm {
+  width: 100%;
+  background-color: #F4F1EC;
+  border: 1px solid #D5CEC0;
+  border-radius: 0.75rem;
+  color: #202020;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.input-warm:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: #202020;
+  box-shadow: 0 0 0 3px rgba(32, 32, 32, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
